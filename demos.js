@@ -181,3 +181,13 @@ sections.forEach(section => {
     draw(section, position);
   });
 });
+
+// A link such as #inbox opens that project.
+function openFromLink() {
+  const target = [...sections].find(section => section.id && "#" + section.id === location.hash);
+  if (!target) return;
+  sections.forEach(section => toggle(section, section === target));
+  target.scrollIntoView();
+}
+addEventListener("hashchange", openFromLink);
+openFromLink();
