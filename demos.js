@@ -4,7 +4,7 @@
 "use strict";
 
 const state = { done: [], pause: "waiting", sort: "urgent", email: null, ask: "profit",
-  source: "platform", stages: [2, 1, 2, 1], review: 0, guess: null, fixed: false };
+  source: "platform", month: null, campaign: null, stages: [2, 1, 2, 1], review: 0, guess: null, fixed: false };
 
 const problems = [["Leather boots from Northfold", "14 days late"], ["Wool coats from Lumo Textiles", "18 days late"],
   ["Cardigans from Bexley Knit", "4 days late"], ["Leather gloves from Casa Vera", "17 days late"],
@@ -20,6 +20,10 @@ const emails = [
 ];
 const products = [["Linen shirt", 7784, 13622], ["Denim jacket", 6846, 14507], ["Canvas sneakers", 6786, 15210], ["Running shoes", 6496, 22968]];
 const campaigns = [["Brand search", 15.14, 12.90], ["Product search", 6.44, 5.09], ["Retargeting", 9.96, 2.79], ["New customers video", 3.76, 1.59]];
+const months = ["July", "August", "September"];
+const report = [["Autumn collection", [16486, 15621, 15099], [6025, 5606, 5248]], ["Brand search", [13720, 13669, 13748], [6814, 6692, 6741]],
+  ["Product search", [14075, 15688, 14696], [5004, 6042, 5552]], ["Retargeting", [5076, 5009, 5281], [1036, 986, 1237]],
+  ["New customers video", [4203, 4534, 3805], [-279, -71, -395]]]; // campaign, revenue and profit after ads for each month
 const orders = [["Wool coats", 48200, 18], ["Leather gloves", 15800, 17], ["Cardigans", 18600, 4], ["Leather boots", 56900, 14]];
 const stageNames = ["Ordered", "In production", "Shipped", "Customs", "In stock"];
 const reviews = [
@@ -37,7 +41,22 @@ const tabs = (key, options) => `<div class="pills">${options.map(([value, label]
 const bars = rows => `<div class="bars">${rows.map(([name, value, width, key]) =>
   `<div class="${key ? "key" : ""}"><div><span>${name}</span><b>${value}</b></div><i style="--w:${width}%"></i></div>`).join("")}</div>`;
 
+const sum = (column, month, campaign) => report.reduce((total, row, i) => campaign === null || campaign === i
+  ? total + row[column].reduce((t, n, m) => month === null || month === m ? t + n : t, 0) : total, 0);
+const filters = (key, rows) => `<div class="bars">${rows.map(([name, value, width], i) => {
+  const on = state[key] === i;
+  return `<button ${set({ [key]: on ? null : i })} class="${on || state[key] === null ? "key" : ""}" aria-pressed="${on}"><span><span>${name}</span><b>${usd(value)}</b></span><i style="--w:${width}%"></i></button>`;
+}).join("")}</div>`;
+
 const demos = {
+  powerbi() {
+    const { month, campaign } = state, profit = sum(2, month, campaign);
+    const where = [campaign === null ? "All campaigns" : report[campaign][0], month === null ? "July to September" : months[month]].join(", ");
+    return title(`${usd(sum(1, month, campaign))} in sales`, `${where}. ${profit < 0 ? usd(-profit) + " lost" : usd(profit) + " profit"} after ads.`) +
+      `<div class="report">${filters("month", months.map((name, i) => [name, sum(1, i, campaign), sum(1, i, campaign) / Math.max(...months.map((_, m) => sum(1, m, campaign))) * 100]))}
+       ${filters("campaign", report.map((row, i) => [row[0], sum(1, month, i), sum(1, month, i) / Math.max(...report.map((_, n) => sum(1, month, n))) * 100]))}</div>
+       <p class="soft">Click a month or a campaign to filter the report. Click it again to see everything.</p>`;
+  },
   hub() {
     const left = problems.length - state.done.length;
     return title(left ? `${count(left, "thing")} to fix` : "All done for today",

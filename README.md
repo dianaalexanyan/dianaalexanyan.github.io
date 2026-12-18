@@ -2,7 +2,7 @@
 
 # dianaalexanyan.github.io
 
-![HTML](images/badges/html-9b1233.svg) ![CSS](images/badges/css-9b1233.svg) ![JavaScript](images/badges/javascript-9b1233.svg)
+![HTML](images/badges/html-1f2328.svg) ![CSS](images/badges/css-1f2328.svg) ![JavaScript](images/badges/javascript-1f2328.svg)
 
 My portfolio website. [**Open the site**](https://dianaalexanyan.github.io/)
 
@@ -16,4 +16,4 @@ All shops and numbers are invented.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser to see it. The font is Familjen Grotesk, under the license in `fonts/LICENSE`.
+Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser to see it. The fonts are Syne and Familjen Grotesk. Their licenses are in `fonts`.
