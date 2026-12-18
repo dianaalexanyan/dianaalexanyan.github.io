@@ -191,3 +191,15 @@ function openFromLink() {
 }
 addEventListener("hashchange", openFromLink);
 openFromLink();
+
+// Light or dark. The choice is remembered in this browser.
+const themeButtons = document.querySelectorAll("[data-theme-to]");
+function showTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.themeTo === theme));
+}
+themeButtons.forEach(button => button.addEventListener("click", () => {
+  showTheme(button.dataset.themeTo);
+  try { localStorage.setItem("theme", button.dataset.themeTo); } catch {}
+}));
+showTheme(document.documentElement.dataset.theme);

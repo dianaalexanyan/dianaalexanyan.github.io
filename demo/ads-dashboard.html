@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Do the ads pay off?</title>
+<script>try { var theme = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");</script>
 <style>
-:root { color-scheme: light; --page:#f9f9f9; --card:#fff; --ink:#191919; --ink2:#666; --line:#e4e4e4;
-  --s1:#257de0; --s2:#f47230; --pos:#257de0; --neg:#ec4647; }
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#0b0b0b; --card:#191919;
-  --ink:#efefef; --ink2:#9c9c9c; --line:#333; --s1:#338ced; --s2:#e76624; --pos:#338ced; --neg:#eb6263; } }
+@font-face { font-family:"Familjen Grotesk"; src:url(../fonts/familjen-grotesk.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
+:root { color-scheme: light; --page:#eef0f3; --card:#fff; --ink:#1f2328; --ink2:#59636e; --line:#d9dde2;
+  --s1:#1f2328; --s2:#8b949e; --pos:#1f2328; --neg:#c2341d; }
+:root[data-theme=dark] { color-scheme:dark; --page:#0d1117; --card:#161b22;
+  --ink:#e6edf3; --ink2:#9198a1; --line:#30363d; --s1:#e6edf3; --s2:#6e7681; --pos:#e6edf3; --neg:#ff7b6b; }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 "Familjen Grotesk", system-ui, sans-serif; }
 main { max-width:1080px; margin:0 auto; padding:32px 20px 48px; }
 h1 { font-size:28px; line-height:1.2; margin:0; } h2 { font-size:17px; margin:0 0 2px; }
 p { margin:0; } .note { color:var(--ink2); }
 header { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:end; justify-content:space-between; margin-bottom:24px; }
-select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:0; padding:8px 10px; }
 .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:16px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:0; padding:18px 20px; margin-bottom:16px; }
 .tiles .card { margin:0; } .value { font-size:30px; font-weight:600; line-height:1.3; }
 .chart { position:relative; margin-top:12px; } svg { display:block; width:100%; height:auto; overflow:visible; }
-svg text { font:13px system-ui, sans-serif; fill:var(--ink2); } svg .v { fill:var(--ink); font-weight:600; }
+svg text { font:13px "Familjen Grotesk", system-ui, sans-serif; fill:var(--ink2); } svg .v { fill:var(--ink); font-weight:600; }
 .legend { display:flex; gap:18px; margin-top:8px; color:var(--ink2); } .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle; }
-.tip { position:absolute; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:13px; white-space:nowrap; box-shadow:0 4px 14px rgb(0 0 0/.12); }
+.tip { position:absolute; pointer-events:none; background:var(--card); border:1px solid var(--line); border-radius:0; padding:8px 12px; font-size:13px; white-space:nowrap; box-shadow:0 4px 14px rgb(0 0 0/.12); }
 .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; margin-top:10px; }
 th,td { padding:9px 12px 9px 0; border-top:1px solid var(--line); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 th { color:var(--ink2); font-weight:500; border:0; } th:first-child,td:first-child { text-align:left; }

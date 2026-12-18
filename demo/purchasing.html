@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purchasing board: demo with invented data</title><meta name="description" content="Follow orders from suppliers, see what is late and what it does to the budget."><link rel="stylesheet" href="demo.css">
+<title>Purchasing board: demo with invented data</title><meta name="description" content="Follow orders from suppliers, see what is late and what it does to the budget."><script>try { var theme = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");</script>
+<link rel="stylesheet" href="demo.css">
 <style>
 .grid { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; } @media (max-width:980px) { .grid { grid-template-columns:minmax(0,1fr); } }
-.steps { display:inline-flex; gap:3px; vertical-align:middle; margin-right:10px; } .steps i { width:15px; height:8px; background:#d9dde2; } .steps i.on { background:var(--ink); } .steps.islate i.on { background:var(--accent); }
-.budget li { margin-top:16px; } .budget .row { display:flex; justify-content:space-between; gap:12px; } .bar { height:12px; background:#e6e9ed; margin:5px 0 3px; } .bar i { display:block; height:100%; background:var(--ink); } .over .bar i { background:var(--accent); }
-dialog { border:0; padding:0; width:min(520px,calc(100vw - 32px)); color:var(--ink); } dialog::backdrop { background:rgb(43 27 61/.5); } .box { padding:26px 28px; } .box dl { display:grid; grid-template-columns:auto 1fr; gap:6px 20px; margin:16px 0; } .box dt { color:var(--soft); }
-.path { border-left:2px solid #d9dde2; margin:18px 0 22px 6px; } .path li { padding:4px 0 4px 20px; position:relative; color:var(--soft); } .path li::before { content:""; position:absolute; left:-7px; top:11px; width:12px; height:12px; border-radius:50%; background:#d9dde2; } .path .done { color:var(--ink); } .path .done::before { background:var(--ink); } .path .now { font-weight:600; }
+.steps { display:inline-flex; gap:3px; vertical-align:middle; margin-right:10px; } .steps i { width:15px; height:8px; background:var(--line); } .steps i.on { background:var(--ink); } .steps.islate i.on { background:var(--accent); }
+.budget li { margin-top:16px; } .budget .row { display:flex; justify-content:space-between; gap:12px; } .bar { height:12px; background:var(--track); margin:5px 0 3px; } .bar i { display:block; height:100%; background:var(--ink); } .over .bar i { background:var(--accent); }
+dialog { border:0; background:var(--card); padding:0; width:min(520px,calc(100vw - 32px)); color:var(--ink); } dialog::backdrop { background:rgb(43 27 61/.5); } .box { padding:26px 28px; } .box dl { display:grid; grid-template-columns:auto 1fr; gap:6px 20px; margin:16px 0; } .box dt { color:var(--soft); }
+.path { border-left:2px solid var(--line); margin:18px 0 22px 6px; } .path li { padding:4px 0 4px 20px; position:relative; color:var(--soft); } .path li::before { content:""; position:absolute; left:-7px; top:11px; width:12px; height:12px; border-radius:50%; background:var(--line); } .path .done { color:var(--ink); } .path .done::before { background:var(--ink); } .path .now { font-weight:600; }
 .actions { display:flex; flex-wrap:wrap; gap:10px; }
 </style></head><body><main>
 <div class="head"><div><h1>Purchasing board</h1><p class="soft">Autumn and winter orders on 1 October 2026</p></div><p class="soft">Invented shop and data. <a href="../">Back to my portfolio</a></p></div>
