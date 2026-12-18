@@ -54,6 +54,7 @@ section.block { padding-block:clamp(60px,8vw,112px); }
 .project { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:28px 64px; padding-top:44px; margin-top:44px; border-top:1.5px solid var(--ink); align-items:start; }
 .project p { margin-top:12px; max-width:48ch; } .project .links { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:18px; font-weight:600; }
 .lead { grid-template-columns:1fr; } .lead .text { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:0 64px; } .lead .text p:first-child { margin-top:0; }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 48px; padding-top:44px; margin-top:44px; border-top:1.5px solid var(--ink); } .pair img { display:block; width:100%; height:auto; border:1px solid var(--line); } .pair h3 { margin-top:22px; } .pair p { margin-top:10px; max-width:52ch; } .pair .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-weight:600; }
 .lead img { display:block; width:100%; height:auto; border:1px solid var(--line); }
 .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; background:#fff; font-size:17px; }
 caption { text-align:left; padding-bottom:12px; font-weight:600; } th,td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); } th { font-weight:500; color:var(--soft); }
@@ -67,7 +68,7 @@ caption { text-align:left; padding-bottom:12px; font-weight:600; } th,td { text-
 .end .button { background:#fff; color:var(--accent); } .end .button:hover { background:var(--top); } .end a:not(.button) { color:#fff; margin-left:24px; } .end :focus-visible { outline-color:#fff; }
 footer { padding-block:24px; }
 @media (max-width:860px) {
-  .hero,.services,.services dl,.project,.lead .text,.about { grid-template-columns:minmax(0,1fr); } nav a:first-child { flex-basis:100%; }
+  .hero,.services,.services dl,.pair,.project,.lead .text,.about { grid-template-columns:minmax(0,1fr); } nav a:first-child { flex-basis:100%; }
   .lead .text p:first-child { margin-top:12px; } .about li { grid-template-columns:1fr; } th,td { padding:11px 10px; } .end a:not(.button) { display:block; margin:20px 0 0; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .track em { transition:none; } }
@@ -110,6 +111,16 @@ footer { padding-block:24px; }
 
 <section class="block" id="projects"><div class="wrap">
   <h2>Projects you can open and check</h2>
+
+  <div class="pair">
+    <article><a href="demo/purchasing.html"><img src="images/purchasing.png" width="1792" height="1344" loading="lazy" alt="Purchasing board: $292,200 on the way, 4 late orders, a list of orders by stage and a budget for each category."></a>
+      <h3>Purchasing board</h3><p>Every supplier order in one place: what stage it is at, what is late, and which category is over budget. Open an order and move it to the next stage.</p>
+      <p class="links"><a href="demo/purchasing.html">Try it</a><a href="https://github.com/dianaalexanyan/dianaalexanyan.github.io/blob/main/demo/purchasing.html">See the code</a></p></article>
+    <article><a href="demo/stock-planner.html"><img src="images/stock-planner.png" width="1792" height="1344" loading="lazy" alt="Planner listing products with sales, remaining stock, profit per item and a decision such as reorder or cut ads."></a>
+      <h3>What needs a decision today?</h3><p>For marketplace sellers: what to reorder, where ads cost more than they earn, and what is stuck in stock. Move the sliders and the advice changes.</p>
+      <p class="links"><a href="demo/stock-planner.html">Try it</a><a href="https://github.com/dianaalexanyan/dianaalexanyan.github.io/blob/main/demo/stock-planner.html">See the code</a></p></article>
+  </div>
+  <p class="small" style="margin-top:20px">These two are modeled on the kind of tools my team builds at work, with a new design and an invented shop.</p>
 
   <article class="project lead" id="pipeline">
     <div class="text"><h3>Do the ads pay off?</h3><div>
