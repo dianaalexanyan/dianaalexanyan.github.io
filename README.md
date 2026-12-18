@@ -2,7 +2,7 @@
 
 # dianaalexanyan.github.io
 
-![HTML](https://img.shields.io/badge/HTML-9b1233?style=flat-square) ![CSS](https://img.shields.io/badge/CSS-9b1233?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-9b1233?style=flat-square)
+![HTML](images/badges/html-9b1233.svg) ![CSS](images/badges/css-9b1233.svg) ![JavaScript](images/badges/javascript-9b1233.svg)
 
 My portfolio website. [**Open the site**](https://dianaalexanyan.github.io/)
 
