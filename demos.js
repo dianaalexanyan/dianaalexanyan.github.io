@@ -166,12 +166,14 @@ sections.forEach(section => {
   const heading = section.querySelector("h2"), panel = section.querySelector(".panel");
   heading.innerHTML = `<button type="button" class="head">${heading.innerHTML}<span class="plus" aria-hidden="true">+</span></button>`;
   panel.insertAdjacentHTML("beforeend", '<div class="demo"></div>');
+  const fold = document.createElement("div");
+  fold.className = "fold";
+  panel.replaceWith(fold);
+  fold.append(panel);
   draw(section, -1);
   toggle(section, "open" in section.dataset);
   heading.firstChild.addEventListener("click", () => {
-    const open = !section.classList.contains("open"), top = heading.getBoundingClientRect().top;
-    sections.forEach(other => toggle(other, other === section && open));
-    scrollBy(0, heading.getBoundingClientRect().top - top); // the clicked row stays in place
+    toggle(section, !section.classList.contains("open")); // the others stay as they are, so nothing jumps
   });
   panel.addEventListener("click", event => {
     const button = event.target.closest("[data-set]");
@@ -183,11 +185,14 @@ sections.forEach(section => {
 });
 
 // A link such as #inbox opens that project.
-function openFromLink() {
+function openFromLink(event) {
   const target = [...sections].find(section => section.id && "#" + section.id === location.hash);
   if (!target) return;
+  if (event) return toggle(target, true); // a link on this page: the browser scrolls by itself
+  document.documentElement.classList.add("still");
   sections.forEach(section => toggle(section, section === target));
-  target.scrollIntoView();
+  target.scrollIntoView({ behavior: "instant" });
+  requestAnimationFrame(() => document.documentElement.classList.remove("still"));
 }
 addEventListener("hashchange", openFromLink);
 openFromLink();

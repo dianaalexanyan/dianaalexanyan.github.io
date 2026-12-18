@@ -38,8 +38,12 @@ h2 small { font-size:17px; color:var(--soft); text-transform:lowercase; }
 .plus { width:24px; font-size:30px; line-height:1; text-align:center; color:var(--accent); transition:transform .3s; }
 .open .plus { transform:rotate(45deg); }
 .panel { display:flex; flex-wrap:wrap; gap:32px 80px; padding:24px 0 72px; }
-.js .panel { display:none; }
-.js .open .panel { display:flex; animation:open .3s ease-out; }
+/* A project opens by growing, so the rows below slide down. */
+.js section { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 0fr; align-content:start; transition:grid-template-rows .5s cubic-bezier(.3,0,.1,1); }
+.js section.open { grid-template-rows:auto 1fr; }
+.fold { min-height:0; margin:0 -8px; padding:0 8px; overflow:hidden; visibility:hidden; opacity:0; transition:opacity .35s, visibility 0s .5s; }
+.open .fold { visibility:visible; opacity:1; transition:opacity .45s .1s, visibility 0s; }
+.still section, .still .fold { transition:none !important; }
 .about { flex:1 1 280px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .about p { max-width:380px; margin-bottom:8px; font-size:21px; line-height:1.45; }
 .about a, .soon { padding:8px 0; }
@@ -84,7 +88,6 @@ footer { display:flex; flex-wrap:wrap; gap:16px 80px; margin:0 var(--pad); paddi
 footer { color:var(--soft); }
 footer a { font-weight:400; }
 
-@keyframes open { from { opacity:0; transform:translateY(-8px); } }
 @media (hover:hover) { .head:hover span:first-child { transform:translateX(10px); } }
 @media (max-width:560px) { .report { grid-template-columns:1fr; } h2 small { display:none; } dl { margin-left:0; } h2, .head { min-height:96px; } h2::before { font-size:88px; line-height:96px; } h2 span:first-child { padding-left:40px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before { transition:none !important; animation:none !important; } }
