@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stock and profit planner: demo with invented data</title><meta name="description" content="Which products to reorder, which ads to cut and which prices to check."><link rel="stylesheet" href="demo.css">
 <style>
-.controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 36px; margin-bottom:20px; } .controls label { display:block; } .controls output { font-weight:600; float:right; } input[type=range] { width:100%; accent-color:var(--accent); margin:8px 0 0; } @media (max-width:820px) { .controls { grid-template-columns:1fr; } }
+.controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 36px; margin-bottom:20px; } .controls label { display:block; } .controls output { font-weight:600; float:right; } input[type=range] { width:100%; accent-color:var(--ink); margin:8px 0 0; } @media (max-width:820px) { .controls { grid-template-columns:1fr; } }
 svg { display:block; } td.why { white-space:normal; min-width:270px; line-height:1.35; } .filters { margin-bottom:4px; }
 </style></head><body><main>
 <div class="head"><div><h1>What needs a decision today?</h1><p class="soft">Marketplace sales, stock and ads, 3 to 30 September 2026</p></div><p class="soft">Invented shop and data. <a href="../">Back to my portfolio</a></p></div>
@@ -34,7 +34,7 @@ function decide(p) {
   else if (left > 120) [kind,why] = ["Sell off",`${usd(p.stock * p.cost)} is tied up in stock that lasts ${Math.round(left)} days.`];
   return {...p,units,perDay,left,profit,kind,why};
 }
-function spark(v) { const m = Math.max(...v), w = []; for (let i = 0; i < 28; i += 2) w.push((v[i] + v[i + 1]) / 2); return `<svg width="130" height="32" aria-hidden="true"><polyline fill="none" stroke="#2b1b3d" stroke-width="2" stroke-linejoin="round" points="${w.map((y,i) => i * 9.8 + 1 + "," + (30 - y / m * 27).toFixed(1)).join(" ")}"/></svg>`; }
+function spark(v) { const m = Math.max(...v), w = []; for (let i = 0; i < 28; i += 2) w.push((v[i] + v[i + 1]) / 2); return `<svg width="130" height="32" aria-hidden="true"><polyline fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" points="${w.map((y,i) => i * 9.8 + 1 + "," + (30 - y / m * 27).toFixed(1)).join(" ")}"/></svg>`; }
 function draw() {
   $("o1").value = $("lead").value + " days"; $("o2").value = $("cover").value + " days"; $("o3").value = $("fee").value + "%";
   const all = items.map(decide), count = k => all.filter(p => p.kind === k).length, todo = all.length - count("Keep"); if (view !== "All" && !count(view)) view = "All";
