@@ -55,7 +55,8 @@ section.block { padding-block:clamp(60px,8vw,112px); }
 .project p { margin-top:12px; max-width:48ch; } .project .links { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:18px; font-weight:600; }
 .lead { grid-template-columns:1fr; } .lead .text { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:0 64px; } .lead .text p:first-child { margin-top:0; }
 .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 48px; padding-top:44px; margin-top:44px; border-top:1.5px solid var(--ink); } .pair img { display:block; width:100%; height:auto; border:1px solid var(--line); } .pair h3 { margin-top:22px; } .pair p { margin-top:10px; max-width:52ch; } .pair .links { display:flex; flex-wrap:wrap; gap:6px 22px; font-weight:600; }
-.lead img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+.project img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+figure { margin:28px 0 0; } figure:first-child { margin-top:0; } figcaption { margin-top:8px; }
 .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; background:#fff; font-size:17px; }
 caption { text-align:left; padding-bottom:12px; font-weight:600; } th,td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); } th { font-weight:500; color:var(--soft); }
 .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .hit { color:var(--accent); font-weight:600; }
@@ -133,23 +134,23 @@ footer { padding-block:24px; }
     <div><h3>Ask your store's data a question</h3>
       <p>A server that lets Claude answer questions about sales, profit, ads and stock. Claude can only read, and it never sees customer names or emails.</p>
       <p class="links"><a href="https://github.com/dianaalexanyan/portfolio/tree/main/mcp-store-assistant">See the code</a></p></div>
-    <div class="scroll"><table><caption>Which products make the most profit, not just revenue?</caption>
+    <div><div class="scroll"><table><caption>Which products make the most profit, not just revenue?</caption>
       <tr><th>Product<th class="n">Revenue<th class="n">Gross profit
       <tr><td>Linen shirt<td class="n">$13,622<td class="n hit">$7,784
       <tr><td>Denim jacket<td class="n">$14,507<td class="n">$6,846
       <tr><td>Canvas sneakers<td class="n">$15,210<td class="n">$6,786
-      <tr><td>Running shoes<td class="n hit">$22,968<td class="n">$6,496</table></div>
+      <tr><td>Running shoes<td class="n hit">$22,968<td class="n">$6,496</table></div><figure><a href="images/store-assistant.png"><img src="images/store-assistant.png" width="1792" height="787" loading="lazy" alt="Three calls: ad results, products that will sell out soon, and a refused request for customer emails"></a><figcaption class="small">What the server sends back to Claude. The last request asks for customer emails and is refused.</figcaption></figure></div>
   </article>
 
   <article class="project">
     <div><h3>AI drafts the reply, a person decides</h3>
       <p>Claude drafts answers to customer reviews in the customer's language. Rules written in code hold back promises, links and sensitive topics.</p>
       <p class="links"><a href="https://github.com/dianaalexanyan/portfolio/tree/main/review-assistant">See the code</a></p></div>
-    <div class="scroll"><table><caption>What happens to each review</caption>
+    <div><div class="scroll"><table><caption>What happens to each review</caption>
       <tr><th>Review<th>Decision
       <tr><td>Second one I buy here. Fits perfectly!<td>Approved by the rules
       <tr><td>Looks great, but it gave me a rash on my neck.<td class="hit">Waits for a person
-      <tr><td>Great boots. Can I wear them in heavy rain?<td class="hit">Waits for a person</table></div>
+      <tr><td>Great boots. Can I wear them in heavy rain?<td class="hit">Waits for a person</table></div><figure><a href="images/review-assistant.png"><img src="images/review-assistant.png" width="1792" height="916" loading="lazy" alt="A person rewrites one draft and skips another"></a><figcaption class="small">A person checks the drafts. This run uses simple templates instead of Claude.</figcaption></figure></div>
   </article>
 
   <article class="project">
@@ -158,7 +159,13 @@ footer { padding-block:24px; }
       <p class="links"><a href="https://github.com/dianaalexanyan/portfolio/blob/main/code-review-sample/REVIEW.md">Read the report</a><a href="https://github.com/dianaalexanyan/portfolio/tree/main/code-review-sample">See the code</a></p></div>
     <div><div class="swap"><div>Before the review<strong>5.25</strong>revenue per $1 spent</div><div>After<strong class="hit">0.59</strong>revenue per $1 spent</div></div></div>
   </article>
-  <p style="margin-top:44px;padding-top:22px;border-top:1.5px solid">Also on GitHub: <a href="https://github.com/dianaalexanyan/show-manager">Show manager</a>, a REST API built with FastAPI. All data in these projects is invented.</p>
+  <article class="project">
+    <div><h3>An API for tracking shows</h3>
+      <p>What to watch, what you have watched, and suggestions based on it. Built with FastAPI and SQLAlchemy, with a text menu that shares the same data.</p>
+      <p class="links"><a href="https://github.com/dianaalexanyan/show-manager">See the code</a></p></div>
+    <div><figure><a href="images/show-manager.png"><img src="images/show-manager.png" width="1680" height="1156" loading="lazy" alt="Interactive API page listing endpoints for shows and users"></a><figcaption class="small">The API page, where each request can be tried in the browser</figcaption></figure></div>
+  </article>
+  <p class="small" style="margin-top:44px">All data in these projects is invented.</p>
 </div></section>
 
 <section class="block" id="about"><div class="wrap about">
